@@ -57,6 +57,18 @@ A page is wrong, or your subject is missing? Read [CONTRIBUTING.md](CONTRIBUTING
 
 The text is in `subjects.js` and `more-subjects.js`. `node --test` (Node.js 20 or later) checks that every subject is complete and that the numbers in many of the examples are right.
 
+## Want to help
+
+The quickest way in: pick a subject you have actually studied and read its page. If
+something is wrong, or the example is weak, or a quiz answer is arguable, change it. You
+can do it from the browser without installing anything, and [How to help](CONTRIBUTING.md)
+walks through it in five lines.
+
+Tasks that are open right now are in [the issues](https://github.com/MOS92400/subjects-explained/issues),
+and the ones marked **good first issue** need no setup at all. Subjects missing a page,
+subjects missing a small project, and pages written by someone who never took the course
+are all fair game.
+
 ## Keywords
 
 university subjects explained, what is this subject for, study guide in simple english,
