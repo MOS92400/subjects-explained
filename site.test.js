@@ -66,4 +66,6 @@ test("every linked project points at a real subject", () => {
   const ids = [...page.matchAll(/^  "([a-z-]+)": \["Project: /gm)].map(m => m[1]);
   assert.strictEqual(ids.length, 4);
   for (const id of ids) assert.ok(SUBJECTS.some(s => s.id === id), id);
+  // A project is code on GitHub, not a page on the site.
+  assert.ok(!/\["Project: [^"]*", site \+/.test(page));
 });
