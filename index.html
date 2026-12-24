@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subjects explained</title>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--ink:#211c33;--soft:#655e7c;--line:#dad4e8;--main:#5a37b8;--good:#1c6e42;--bad:#a92c2c}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--card:#201b2e;--ink:#efecf8;--soft:#aea6c6;--line:#3c3552;--main:#b9a1ff;--good:#7fd6a4;--bad:#ff9c9c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.8rem;line-height:1.2;margin:8px 0}h2{font-size:1.15rem;margin:26px 0 8px}
+a{color:var(--main)}.soft{color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;font-weight:600}
+dl{margin:0}dt{font-weight:700}dd{margin:0 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}input{display:block;width:100%;margin-top:4px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px}
+.opt.right{border-color:var(--good);color:var(--good);font-weight:700}.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+svg{width:100%;max-width:420px;display:block;margin:10px auto}
+</style>
+</head>
+<body>
+<main id="main" tabindex="-1"></main>
+<script src="subjects.js"></script>
+<script src="demos.js"></script>
+<script>
+"use strict";
+const main = document.getElementById("main");
+const el = (tag, txt, props = {}) => Object.assign(document.createElement(tag), txt === undefined ? props : { textContent: txt, ...props });
+function home() {
+  document.title = "Subjects explained";
+  main.append(el("h1", "Subjects explained"), el("p", "What is this subject, and what is it for? One short page for each, with an example and a quiz.", { className: "soft" }));
+  for (const g of [...new Set(SUBJECTS.map(s => s.group))]) {
+    const list = el("div", undefined, { className: "list" });
+    SUBJECTS.filter(s => s.group === g).forEach(s => list.append(el("a", s.name, { href: "#" + s.id })));
+    main.append(el("h2", g), list);
+  }
+}
+function page(s) {
+  document.title = s.name + ", explained";
+  const ideas = el("dl"); s.ideas.forEach(([t, d]) => ideas.append(el("dt", t), el("dd", d)));
+  main.append(el("a", "All subjects", { href: "#" }), el("h1", s.name), el("p", s.what), el("h2", "What it is for"), el("p", s.use), el("h2", "Main ideas"), ideas, el("h2", "Example"), el("p", s.example, { className: "box" }));
+  if (s.demo) { const b = el("div", undefined, { className: "box" }); main.append(el("h2", "Try it"), b); DEMOS[s.demo](b); }
+  const score = el("p", "", { className: "soft" }); score.setAttribute("aria-live", "polite"); let done = 0, good = 0;
+  main.append(el("h2", "Quiz"));
+  s.quiz.forEach(([q, answers, right, why]) => {
+    const box = el("div", undefined, { className: "box q" }), note = el("p", ""); note.setAttribute("aria-live", "polite"); box.append(el("b", q));
+    const btns = answers.map((a, i) => el("button", a, { type: "button", className: "opt", onclick() {
+      btns.forEach((b, j) => { b.disabled = true; if (j === right) b.classList.add("right"); });
+      if (i !== right) this.classList.add("wrong");
+      note.textContent = (i === right ? "Correct. " : "Not quite. ") + why;
+      done++; good += i === right; if (done === s.quiz.length) score.textContent = `Score: ${good} out of ${done}.`;
+    } }));
+    box.append(...btns, note); main.append(box);
+  });
+  main.append(score);
+}
+function route(e) { const s = SUBJECTS.find(x => "#" + x.id === location.hash); main.replaceChildren(); s ? page(s) : home(); if (e) { scrollTo(0, 0); main.focus({ preventScroll: true }); } }
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
