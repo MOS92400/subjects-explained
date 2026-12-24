@@ -1,10 +1,12 @@
 # Projects
 
-Four full projects, each the kind of work a course asks for at the end of a term. Each one
+Six full projects, each the kind of work a course asks for at the end of a term. Each one
 runs on its own with nothing but Python, and each has its own tests.
 
 | Folder | Subject | What it does |
 | --- | --- | --- |
+| [reliable-link](reliable-link/) | Computer networks | A file sent over a line that loses and damages packets: checksums, stop and wait, and a sliding window. |
+| [index-engine](index-engine/) | Databases | A B-tree index and a planner that decides when using it would be slower than reading everything. |
 | [rasterizer](rasterizer/) | Computer graphics | A 3D renderer: matrices, projection, back-face culling, a depth buffer, shading, and a PNG written by hand. |
 | [word-index](word-index/) | Data structures | A search index over a pile of text, built on a dynamic array, a hash table, a trie, a heap and a deque, all written by hand. |
 | [requirements-kit](requirements-kit/) | Software requirements | A requirements document written as data, with a checker that finds vague words, untested requirements and broken links, and builds the traceability matrix. |

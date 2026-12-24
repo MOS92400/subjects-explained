@@ -22,8 +22,10 @@ The math is in `tools/labs/logic.js` and `logic2.js`, with tests. The models are
 
 ## Bigger projects
 
-Twelve full projects, each with its own tests. Four live in the [projects](projects/) folder:
+Fourteen full projects, each with its own tests. Six live in the [projects](projects/) folder:
 
+- [Reliable link](projects/reliable-link/): a file sent over a line that loses and damages packets.
+- [Index engine](projects/index-engine/): a B-tree index and a query planner that knows when to ignore it.
 - [Rasterizer](projects/rasterizer/): a 3D renderer written from nothing, down to writing the PNG by hand.
 - [Word index](projects/word-index/): a search index built on a dynamic array, a hash table, a trie, a heap and a deque, all written by hand.
 - [Requirements kit](projects/requirements-kit/): a requirements document a program can check, with its traceability matrix.
