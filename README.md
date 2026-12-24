@@ -20,6 +20,15 @@ These pages are an introduction. They don't replace a course or a textbook.
 
 The math is in `tools/labs/logic.js` and `logic2.js`, with tests. The models are simple on purpose: use them to learn, not to build a bridge or choose an investment.
 
+## Bigger projects
+
+Four full projects live in their own repositories, each with its own tests:
+
+- [Capital budgeting](https://github.com/MOS92400/capital-budgeting): should a company invest? NPV, IRR, payback and a sensitivity check.
+- [Business database](https://github.com/MOS92400/business-database): a shop in SQL, with the constraints and the twelve queries an owner really runs.
+- [Flood study](https://github.com/MOS92400/flood-study): rainfall statistics, runoff, the design flood, and what a dam would have to hold.
+- [Machine learning from scratch](https://github.com/MOS92400/ml-from-scratch): four classifiers in plain Python, compared on two datasets.
+
 ## Tools
 
 Some subjects have a small tool in the `tools` folder: a cash plan for a startup, a comparison of two countries on the Sustainable Development Goals, a contract checker for law exercises, and questions to find new ideas.

@@ -101,6 +101,12 @@ const MORE_LABS = {
   "signals": ["A wave that lies", "alias"],
   "control-systems": ["A smart heater", "heater"]
 };
+const PROJECTS = {
+  "corporate-finance": ["Project: capital budgeting, NPV and sensitivity", site + "capital-budgeting/"],
+  "advanced-databases": ["Project: a shop database in SQL", site + "business-database/"],
+  "hydrology": ["Project: a flood protection study", site + "flood-study/"],
+  "machine-learning": ["Project: four classifiers written from scratch", site + "ml-from-scratch/"]
+};
 function home(only) {
   document.title = "Subjects explained";
   main.append(el("h1", "Subjects explained"), el("p", "What is this subject, and what is it for? One short page for each, with an example and a quiz.", { className: "soft" }));
@@ -134,7 +140,7 @@ function page(s) {
   document.title = s.name + ", explained";
   const ideas = el("dl"); s.ideas.forEach(([t, d]) => ideas.append(el("dt", t), el("dd", d)));
   main.append(el("a", "Back to " + AREAS.find(a => a.groups.includes(s.group)).name, { href: "#" + AREAS.find(a => a.groups.includes(s.group)).id }), el("h1", s.name), el("p", s.what), el("h2", "What it is for"), el("p", s.use), el("h2", "Main ideas"), ideas, el("h2", "Example"), el("p", s.example, { className: "box" }));
-  const links = [TOOLS[s.id], MORE_LABS[s.id] && ["Lab: " + MORE_LABS[s.id][0], "tools/labs/index.html#" + MORE_LABS[s.id][1]]].filter(Boolean);
+  const links = [TOOLS[s.id], PROJECTS[s.id], MORE_LABS[s.id] && ["Lab: " + MORE_LABS[s.id][0], "tools/labs/index.html#" + MORE_LABS[s.id][1]]].filter(Boolean);
   if (links.length) main.append(el("h2", "Go further"), ...links.map(([text, href]) => { const p = el("p"); p.append(el("a", text, { href })); return p; }));
   if (s.demo) { const b = el("div", undefined, { className: "box" }); main.append(el("h2", "Try it"), b); DEMOS[s.demo](b); }
   const score = el("p", "", { className: "soft" }); score.setAttribute("aria-live", "polite"); let done = 0, good = 0;

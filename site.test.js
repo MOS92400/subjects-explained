@@ -60,3 +60,10 @@ test("script addresses change when the files change", () => {
   const page = fs.readFileSync(__dirname + "/index.html", "utf8");
   for (const f of files) assert.ok(page.includes(`src="${f}?v=${v}"`), `use ${f}?v=${v}`);
 });
+
+test("every linked project points at a real subject", () => {
+  const page = require("node:fs").readFileSync(__dirname + "/index.html", "utf8");
+  const ids = [...page.matchAll(/^  "([a-z-]+)": \["Project: /gm)].map(m => m[1]);
+  assert.strictEqual(ids.length, 4);
+  for (const id of ids) assert.ok(SUBJECTS.some(s => s.id === id), id);
+});
