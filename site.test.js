@@ -53,3 +53,10 @@ test("search prefers the rare word", () => {
   assert.strictEqual(s.indexOf(Math.max(...s)), 1);
   assert.strictEqual(s[2], 0);
 });
+test("script addresses change when the files change", () => {
+  // Without this, a browser can mix a new page with old files. If it fails, put the value shown in index.html.
+  const fs = require("node:fs"), files = ["subjects.js", "more-subjects.js", "demos.js"];
+  const v = require("node:crypto").createHash("sha1").update(files.map(f => fs.readFileSync(__dirname + "/" + f, "utf8")).join("")).digest("hex").slice(0, 8);
+  const page = fs.readFileSync(__dirname + "/index.html", "utf8");
+  for (const f of files) assert.ok(page.includes(`src="${f}?v=${v}"`), `use ${f}?v=${v}`);
+});
