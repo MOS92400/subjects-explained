@@ -15,6 +15,8 @@ a{color:var(--main)}.soft{color:var(--soft)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none;font-weight:600}
 dl{margin:0}dt{font-weight:700}dd{margin:0 0 10px}
+.area{border-top:3px solid var(--main);margin-top:28px}.area h2{font-size:1.4rem;margin:12px 0 0}h3{font-size:1.05rem;margin:18px 0 8px}
+.tab{padding:9px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none}.tab[aria-current]{background:var(--main);color:var(--bg);border-color:var(--main)}nav{margin:14px 0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
 button,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:8px 12px}
 button{cursor:pointer}input{display:block;width:100%;margin-top:4px}
@@ -46,7 +48,7 @@ const TOOLS = {
   "production-planning": ["Compare five forecasting methods", site + "forecast-lab/"],
   "digital-logic": ["Seven-segment lab", site + "seven-segment-lab/"]
 };
-function home() {
+function home(only) {
   document.title = "Subjects explained";
   main.append(el("h1", "Subjects explained"), el("p", "What is this subject, and what is it for? One short page for each, with an example and a quiz.", { className: "soft" }));
   const find = el("input", undefined, { type: "search", placeholder: `Search ${ALL.length} subjects` }), out = el("div");
@@ -55,18 +57,29 @@ function home() {
     const q = find.value.trim().toLowerCase(), hits = ALL.filter(s => (s.name + " " + s.what + " " + s.ideas.map(i => i[0]).join(" ")).toLowerCase().includes(q));
     out.replaceChildren();
     if (!hits.length) out.append(el("p", "No subject matches this word."));
-    for (const g of [...new Set(hits.map(s => s.group))]) {
-      const list = el("div", undefined, { className: "list" });
-      hits.filter(s => s.group === g).forEach(s => list.append(el("a", s.name, { href: "#" + s.id })));
-      out.append(el("h2", g), list);
+    for (const area of AREAS) {
+      if (only && area.id !== only) continue;
+      const mine = hits.filter(s => area.groups.includes(s.group));
+      if (!mine.length) continue;
+      const box = el("section", undefined, { id: area.id, className: "area" });
+      box.append(el("h2", area.name), el("p", area.note, { className: "soft" }));
+      for (const g of area.groups) {
+        const list = el("div", undefined, { className: "list" });
+        mine.filter(s => s.group === g).forEach(s => list.append(el("a", s.name, { href: "#" + s.id })));
+        if (list.children.length) box.append(el("h3", g), list);
+      }
+      out.append(box);
     }
   };
-  find.oninput = show; main.append(find, out); show();
+  find.oninput = show; const tabs = el("nav", undefined, { className: "bar" });
+  tabs.setAttribute("aria-label", "Areas");
+  [["", "All"], ...AREAS.map(a => [a.id, a.name])].forEach(([id, name]) => { const a = el("a", name, { href: "#" + id, className: "tab" }); if (id === (only || "")) a.setAttribute("aria-current", "page"); tabs.append(a); });
+  main.append(tabs, find, out); show();
 }
 function page(s) {
   document.title = s.name + ", explained";
   const ideas = el("dl"); s.ideas.forEach(([t, d]) => ideas.append(el("dt", t), el("dd", d)));
-  main.append(el("a", "All subjects", { href: "#" }), el("h1", s.name), el("p", s.what), el("h2", "What it is for"), el("p", s.use), el("h2", "Main ideas"), ideas, el("h2", "Example"), el("p", s.example, { className: "box" }));
+  main.append(el("a", "Back to " + AREAS.find(a => a.groups.includes(s.group)).name, { href: "#" + AREAS.find(a => a.groups.includes(s.group)).id }), el("h1", s.name), el("p", s.what), el("h2", "What it is for"), el("p", s.use), el("h2", "Main ideas"), ideas, el("h2", "Example"), el("p", s.example, { className: "box" }));
   if (TOOLS[s.id]) { const p = el("p"); p.append(el("a", TOOLS[s.id][0], { href: TOOLS[s.id][1] })); main.append(el("h2", "Go further"), p); }
   if (s.demo) { const b = el("div", undefined, { className: "box" }); main.append(el("h2", "Try it"), b); DEMOS[s.demo](b); }
   const score = el("p", "", { className: "soft" }); score.setAttribute("aria-live", "polite"); let done = 0, good = 0;
@@ -84,7 +97,7 @@ function page(s) {
   });
   main.append(score);
 }
-function route(e) { const s = ALL.find(x => "#" + x.id === location.hash); main.replaceChildren(); s ? page(s) : home(); if (e) { scrollTo(0, 0); main.focus({ preventScroll: true }); } }
+function route(e) { const s = ALL.find(x => "#" + x.id === location.hash); main.replaceChildren(); s ? page(s) : home((AREAS.find(a => "#" + a.id === location.hash) || {}).id); if (e) { scrollTo(0, 0); main.focus({ preventScroll: true }); } }
 addEventListener("hashchange", route); route();
 </script>
 </body>

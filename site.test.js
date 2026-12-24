@@ -18,7 +18,16 @@ test("numbers used in the examples", () => {
   assert.strictEqual(calc.breakeven(10000, 50, 30), 500);
   assert.strictEqual((9 * Math.SQRT2).toFixed(1), "12.7");
 });
+test("every subject belongs to one area", () => {
+  for (const s of SUBJECTS) assert.strictEqual(SUBJECTS.AREAS.filter(a => a.groups.includes(s.group)).length, 1, s.id);
+  assert.ok(!SUBJECTS.some(s => SUBJECTS.AREAS.some(a => a.id === s.id)));
+});
 test("numbers used in the short pages", () => {
+  assert.strictEqual((0.6 * 12 + 0.4 * 5).toFixed(1), "9.2");
+  assert.strictEqual(Math.round(1000 * 1.1 * 0.9), 990);
+  assert.strictEqual((1 - 0.99 ** 100).toFixed(2), "0.63");
+  assert.strictEqual(20 / 0.8, 25);
+  assert.strictEqual(10000 / 200, 50); // 2 cm² is 200 mm²
   assert.strictEqual(Math.sqrt(2 * 1000 * 20 / 4), 100);
   assert.strictEqual(26 ** 2 * 10 ** 2, 67600);
   assert.strictEqual((Math.log(2) / 0.05).toFixed(1), "13.9");
