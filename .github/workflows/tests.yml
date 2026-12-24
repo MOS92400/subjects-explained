@@ -1,8 +1,9 @@
-# Runs the tests on every push, so the badge in the README tells the truth.
+# Runs every test in this repository on each push: the site's own checks in
+# Node, and each project in the projects folder in Python.
 name: tests
 on: [push, pull_request]
 jobs:
-  test:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -10,3 +11,18 @@ jobs:
         with:
           node-version: "20"
       - run: node --test
+  projects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run each project's tests
+        run: |
+          for dir in projects/*/; do
+            if ls "$dir"test_*.py >/dev/null 2>&1; then
+              echo "== $dir"
+              (cd "$dir" && python -m unittest discover -v)
+            fi
+          done
