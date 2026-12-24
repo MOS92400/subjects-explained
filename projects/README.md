@@ -1,12 +1,13 @@
 # Projects
 
-Three full projects, each the kind of work a course asks for at the end of a term. Each one
+Four full projects, each the kind of work a course asks for at the end of a term. Each one
 runs on its own with nothing but Python, and each has its own tests.
 
 | Folder | Subject | What it does |
 | --- | --- | --- |
 | [business-simulation](business-simulation/) | Models and business simulation | How many desks a bank branch should open, by simulating the day event by event, with its own random number generators and thirty replications. |
 | [test-lab](test-lab/) | Software testing | A shipping price calculator and the tests that hold it down, plus a coverage tracer and a mutation tester, both written from scratch. |
+| [word-index](word-index/) | Data structures | A search index over a pile of text, built on a dynamic array, a hash table, a trie, a heap and a deque, all written by hand. |
 | [library-design](library-design/) | Object-oriented analysis and design | A library lending system, with the design decisions written out in DESIGN.md. |
 
 Each folder has its own README. To run one:
