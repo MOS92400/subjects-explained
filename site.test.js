@@ -64,7 +64,7 @@ test("script addresses change when the files change", () => {
 test("every linked project points at a real subject", () => {
   const page = require("node:fs").readFileSync(__dirname + "/index.html", "utf8");
   const ids = [...page.matchAll(/^  "([a-z-]+)": \["Project: /gm)].map(m => m[1]);
-  assert.strictEqual(ids.length, 11);
+  assert.strictEqual(ids.length, 12);
   for (const id of ids) assert.ok(SUBJECTS.some(s => s.id === id), id);
   // A project is code on GitHub, not a page on the site.
   assert.ok(!/\["Project: [^"]*", site \+/.test(page));

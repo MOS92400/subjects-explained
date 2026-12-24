@@ -22,18 +22,19 @@ The math is in `tools/labs/logic.js` and `logic2.js`, with tests. The models are
 
 ## Bigger projects
 
-Eleven full projects, each with its own tests. Six live in the [projects](projects/) folder:
+Twelve full projects, each with its own tests. Four live in the [projects](projects/) folder:
 
-- [Business simulation](projects/business-simulation/): how many desks a bank branch should open, simulated event by event.
-- [Test lab](projects/test-lab/): a price calculator, its test suite, and a coverage tracer and mutation tester built from scratch.
+- [Rasterizer](projects/rasterizer/): a 3D renderer written from nothing, down to writing the PNG by hand.
 - [Word index](projects/word-index/): a search index built on a dynamic array, a hash table, a trie, a heap and a deque, all written by hand.
 - [Requirements kit](projects/requirements-kit/): a requirements document a program can check, with its traceability matrix.
 - [Parallel lab](projects/parallel-lab/): threads against processes, Amdahl's law, and a race condition made visible.
-- [Library design](projects/library-design/): a lending system, with the design decisions written out.
 
 Five more have their own repositories:
 
 - [Project economics](https://github.com/MOS92400/project-economics): comparing three ways to run a quarry over ten years.
+- [Business simulation](https://github.com/MOS92400/business-simulation): how many desks a bank branch should open, simulated event by event.
+- [Test lab](https://github.com/MOS92400/test-lab): designed tests, a coverage tracer and a mutation tester.
+- [Library design](https://github.com/MOS92400/library-design): a lending system, with its design decisions written out.
 
 - [Capital budgeting](https://github.com/MOS92400/capital-budgeting): should a company invest? NPV, IRR, payback and a sensitivity check.
 - [Business database](https://github.com/MOS92400/business-database): a shop in SQL, with the constraints and the twelve queries an owner really runs.
