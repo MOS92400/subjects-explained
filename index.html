@@ -64,6 +64,43 @@ const TOOLS = {
   "production-planning": ["Compare five forecasting methods", site + "forecast-lab/"],
   "digital-logic": ["Seven-segment lab", site + "seven-segment-lab/"]
 };
+const MORE_LABS = {
+  "marketing": ["Does the advert pay?", "ads"],
+  "market-research": ["Which page sells better?", "abtest"],
+  "human-resources": ["What people leaving costs", "turnover"],
+  "finance": ["Price of a bond", "bond"],
+  "business-math": ["The real price of a loan", "loan"],
+  "investments": ["Two assets, less risk", "mix"],
+  "economics": ["Who really pays a tax?", "tax"],
+  "logistics": ["Where to put the warehouse", "warehouse"],
+  "production-planning": ["Follow the demand or stay steady?", "plan"],
+  "negotiation": ["Is there room for a deal?", "deal"],
+  "business-simulation": ["Why queues explode", "queue"],
+  "cognitive-psychology": ["When to review", "review"],
+  "academic-writing": ["Is your text easy to read?", "reading"],
+  "life-cycle": ["When does the better bag win?", "bag"],
+  "knowledge": ["Truth tables", "truth"],
+  "networks": ["Bandwidth or delay?", "transfer"],
+  "cybersecurity": ["Length beats symbols", "password"],
+  "algorithms": ["When the data grows", "sorting"],
+  "machine-learning": ["A score that lies", "confusion"],
+  "aerodynamics": ["The price of speed", "drag"],
+  "mechanics": ["Throwing a ball", "throw"],
+  "mechanics-materials": ["Why beams stand on edge", "beam"],
+  "renewable-energy": ["Panels for a house", "solar"],
+  "circuits": ["Protect an LED", "led"],
+  "hydrology": ["Rain on a city", "runoff"],
+  "chemistry": ["Making a dilution", "dilute"],
+  "microbiology": ["Food left on the table", "bacteria"],
+  "biostatistics": ["A positive test", "test"],
+  "astrophysics": ["How long is a year?", "orbit"],
+  "waves-optics": ["What a lens does", "lens"],
+  "em-waves": ["The size of an antenna", "antenna"],
+  "material-balance": ["Drying fruit", "drying"],
+  "computer-architecture": ["Counting like a computer", "bases"],
+  "signals": ["A wave that lies", "alias"],
+  "control-systems": ["A smart heater", "heater"]
+};
 function home(only) {
   document.title = "Subjects explained";
   main.append(el("h1", "Subjects explained"), el("p", "What is this subject, and what is it for? One short page for each, with an example and a quiz.", { className: "soft" }));
@@ -97,7 +134,8 @@ function page(s) {
   document.title = s.name + ", explained";
   const ideas = el("dl"); s.ideas.forEach(([t, d]) => ideas.append(el("dt", t), el("dd", d)));
   main.append(el("a", "Back to " + AREAS.find(a => a.groups.includes(s.group)).name, { href: "#" + AREAS.find(a => a.groups.includes(s.group)).id }), el("h1", s.name), el("p", s.what), el("h2", "What it is for"), el("p", s.use), el("h2", "Main ideas"), ideas, el("h2", "Example"), el("p", s.example, { className: "box" }));
-  if (TOOLS[s.id]) { const p = el("p"); p.append(el("a", TOOLS[s.id][0], { href: TOOLS[s.id][1] })); main.append(el("h2", "Go further"), p); }
+  const links = [TOOLS[s.id], MORE_LABS[s.id] && ["Lab: " + MORE_LABS[s.id][0], "tools/labs/index.html#" + MORE_LABS[s.id][1]]].filter(Boolean);
+  if (links.length) main.append(el("h2", "Go further"), ...links.map(([text, href]) => { const p = el("p"); p.append(el("a", text, { href })); return p; }));
   if (s.demo) { const b = el("div", undefined, { className: "box" }); main.append(el("h2", "Try it"), b); DEMOS[s.demo](b); }
   const score = el("p", "", { className: "soft" }); score.setAttribute("aria-live", "polite"); let done = 0, good = 0;
   main.append(el("h2", "Quiz"));

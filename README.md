@@ -13,7 +13,12 @@ These pages are an introduction. They don't replace a course or a textbook.
 
 ## Labs
 
-Sixteen small projects you can play with: processor scheduling, text compression, a route found by evolution, heat through a wall, oxygen in a river, DNA to protein, the value of a project, when to order stock, and more. [Open the labs](https://mos92400.github.io/subjects-explained/tools/labs/). The math is in `tools/labs/logic.js`, with tests.
+51 small projects you can play with. Change a number and see what happens. [Open the labs](https://mos92400.github.io/subjects-explained/tools/labs/).
+
+- For business: does an advert pay, which page sells better, the price of a bond, the real cost of a loan, who pays a tax, where to put a warehouse, why queues explode, and more.
+- For code, science and engineering: processor scheduling, text compression, passwords, a model with a score that lies, solar panels, a beam that bends, DNA to protein, and more.
+
+The math is in `tools/labs/logic.js` and `logic2.js`, with tests. The models are simple on purpose: use them to learn, not to build a bridge or choose an investment.
 
 ## Tools
 

@@ -1,0 +1,15 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const L = require("./logic2.js");
+const near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
+test("statistics", () => { near(L.normal(1.96), 0.975, 1e-4); near(L.normal(-1), 0.15866, 1e-5); near(L.abtest(100, 10, 100, 10).chance, 1, 1e-6); near(L.abtest(1000, 50, 1000, 65).chance, 0.1493, 0.002); near(L.check(0.01, 0.9, 0.95).positive, 90 / 585); });
+test("money", () => { near(L.bond(1000, 0.06, 0.08, 10), 865.80, 0.01); near(L.bond(1000, 0.06, 0.06, 7), 1000); const l = L.loan(1000, 0.12, 12); near(l.pay, 88.85, 0.01); near(l.pts[12][1], 0, 1e-6); near(L.loan(1200, 0, 12).pay, 100); near(L.mix(0.5, 10, 20, 10, 20, -1).risk, 0); near(L.mix(0.5, 10, 20, 6, 12, 1).risk, 16); });
+test("market with a tax", () => { const a = L.market(100, 2, 10, 1, 0), t = L.market(100, 2, 10, 1, 6); near(a.buyer, 30); near(a.q, 40); near(t.buyer, 32); near(t.seller, 26); near(t.q, 10 + 26); near(t.share, 1 / 3); });
+test("operations", () => { const c = L.center([[0, 0, 1], [4, 8, 3]]); near(c.x, 3); near(c.y, 6); const p = L.plans([100, 200, 0], 2, 5); near(p.mean, 100); assert.deepStrictEqual(p.stocks, [100, 0, 100]); near(p.start, 100); near(p.level, 400); near(p.chase, 1500); });
+test("queue gets close to theory", () => near(L.queue(10, 12, 400000, 3).average, 10 / (12 * 2) * 60, 2));
+test("reading", () => { const r = L.reading("The cat sat. The dog ran."); assert.deepStrictEqual([r.words, r.sentences], [6, 2]); near(r.ease, 206.835 - 1.015 * 3 - 84.6); });
+test("logic", () => { assert.ok(L.truth("((P -> Q) and P) -> Q").always); assert.ok(!L.truth("((P -> Q) and Q) -> P").always); assert.ok(L.truth("P and not P").never); assert.deepStrictEqual(L.truth("P or Q and R").rows[4], [false, true, true, true]); assert.throws(() => L.truth("P and")); assert.throws(() => L.truth("P Q")); });
+test("computing", () => { near(L.transfer(10, 80, 100, 5).data, 1); near(L.transfer(10, 80, 100, 5).wait, 0.5); near(L.guesses(2, 10, 1).seconds, 512); near(L.confusion(5, 5, 15, 975).recall, 0.25); assert.deepStrictEqual(L.base("ff", 16), { ten: "255", two: "11111111", sixteen: "FF" }); assert.throws(() => L.base("12", 2)); });
+test("physics", () => { near(L.throwBall(20, 45, 0, 9.8).far, 400 / 9.8, 1e-6); near(L.air(10, 1, 1).power / L.air(5, 1, 1).power, 8); const a = L.beam(100, 1, 0.1, 0.1, 1e10), b = L.beam(100, 1, 0.1, 0.2, 1e10); near(a.sag / b.sag, 8); near(a.stress, 25 * 0.05 / (0.1 ** 4 / 12), 1e-3); near(L.alias(9, 10), 1); near(L.alias(3, 10), 3); });
+test("growth", () => { near(L.growth(100, 20, 1, 0)[60][1], 800); assert.ok(L.growth(100, 20, 24, 1e6)[60][1] <= 1e6 + 1); });
+test("heater", () => { const p = L.heater(21, 5, 5, 0), end = p[p.length - 1][1]; near(end, (0.25 * 21 + 0.1 * 5) / 0.35, 0.01); const q = L.heater(21, 5, 5, 0.5); near(q[q.length - 1][1], 21, 0.1); });

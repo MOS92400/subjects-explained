@@ -28,8 +28,10 @@ svg{width:100%;display:block;margin-top:8px}svg text{fill:var(--ink);font-size:1
 </head>
 <body>
 <main id="main" tabindex="-1"></main>
-<script src="logic.js?v=2cad1fc7"></script>
-<script src="labs.js?v=2cad1fc7"></script>
+<script src="logic.js?v=3d914b1b"></script>
+<script src="logic2.js?v=3d914b1b"></script>
+<script src="labs.js?v=3d914b1b"></script>
+<script src="labs2.js?v=3d914b1b"></script>
 <script>
 "use strict";
 const main = document.getElementById("main"), NS = "http://www.w3.org/2000/svg";
@@ -41,10 +43,11 @@ function bars(c) {
   c.bars.forEach(b => { const x = b.from / end * 600, w = (b.to - b.from) / end * 600; s.add("rect", { x, y: 2, width: Math.max(1, w - 1.5), height: 26, rx: 3, fill: "var(--main)", "fill-opacity": 0.25 + 0.6 * names.indexOf(b.name) / names.length }); if (w > 14) s.add("text", { x: x + w / 2, y: 20, "text-anchor": "middle" }, b.name); });
   s.add("text", { x: 0, y: 47 }, "0"); s.add("text", { x: 600, y: 47, "text-anchor": "end" }, num(end)); return s;
 }
+const short = (v, d) => { const a = Math.abs(v), u = [[1e12, "T"], [1e9, "B"], [1e6, "M"], [1e4, "k"]].find(x => a >= x[0]); return u ? num(v / (u[1] === "k" ? 1e3 : u[0]), a / (u[1] === "k" ? 1e3 : u[0]) < 10 ? 1 : 0) + u[1] : num(v, d); };
 function curves(list) {
   const all = list.flatMap(l => l[1]), s = draw(600, 250, list.map(l => l[0]).join(" and ")), mx = Math.max(...all.map(p => p[0])), hi = Math.max(...all.map(p => p[1])), lo = Math.min(0, ...all.map(p => p[1])), X = x => 44 + x / mx * 545, Y = y => 12 + (hi - y) / (hi - lo || 1) * 200;
-  [hi, (hi + lo) / 2, lo].forEach(v => { s.add("line", { x1: 44, x2: 589, y1: Y(v), y2: Y(v), stroke: "var(--line)" }); s.add("text", { x: 38, y: Y(v) + 4, "text-anchor": "end" }, num(v, hi - lo < 20 ? 1 : 0)); });
-  list.forEach(([name, pts], i) => { s.add("polyline", { points: pts.map(p => X(p[0]) + "," + Y(p[1])).join(" "), fill: "none", stroke: color[i], "stroke-width": 2.5 }); s.add("text", { x: 50 + i * 130, y: 243, style: `fill:${color[i]};font-weight:700` }, name); });
+  [hi, (hi + lo) / 2, lo].forEach(v => { s.add("line", { x1: 44, x2: 589, y1: Y(v), y2: Y(v), stroke: "var(--line)" }); s.add("text", { x: 38, y: Y(v) + 4, "text-anchor": "end" }, short(v, hi - lo < 20 ? 1 : 0)); });
+  let left = 50; list.forEach(([name, pts], i) => { s.add("polyline", { points: pts.map(p => X(p[0]) + "," + Y(p[1])).join(" "), fill: "none", stroke: color[i], "stroke-width": 2.5 }); s.add("text", { x: left, y: 243, style: `fill:${color[i]};font-weight:700` }, name); left += name.length * 10 + 24; });
   s.add("text", { x: 589, y: 243, "text-anchor": "end" }, num(mx)); return s;
 }
 function map([title, order, cities]) {

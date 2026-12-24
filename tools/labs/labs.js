@@ -69,4 +69,4 @@ const LABS = [
   run(v) { const b = Logic.note(v.n); if (b.midi < 21 || b.midi > 96) throw new Error("Choose a note between A0 and C7."); const s = v.kind === "major" ? [0, 4, 7] : [0, 3, 7], hz = s.map(x => 440 * 2 ** ((b.midi + x - 69) / 12)); return { big: s.map(x => Logic.noteName(b.midi + x)).join(", "), notes: ["The first and last notes are close to a 2 to 3 ratio. Simple ratios sound calm to most people.", "One note changes between major and minor, and the mood changes with it."], table: [["Note", "Frequency", "Compared with the first"], ...s.map((x, i) => [Logic.noteName(b.midi + x), num(hz[i], 1) + " Hz", num(hz[i] / hz[0], 3)])], sound: hz }; },
   next: "Play major, then minor, on the same first note. Then find the note that has exactly double the frequency of yours." }
 ];
-if (typeof module !== "undefined") { global.Logic = require("./logic.js"); module.exports = LABS; }
+if (typeof module !== "undefined") { global.Logic = require("./logic.js"); module.exports = Object.assign(LABS, { help: { pct, num, positive } }); }
