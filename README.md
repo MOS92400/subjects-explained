@@ -22,7 +22,14 @@ The math is in `tools/labs/logic.js` and `logic2.js`, with tests. The models are
 
 ## Bigger projects
 
-Four full projects live in their own repositories, each with its own tests:
+Eight full projects, each with its own tests. Four live in the [projects](projects/) folder:
+
+- [Project economics](projects/project-economics/): comparing three ways to run a quarry over ten years.
+- [Business simulation](projects/business-simulation/): how many desks a bank branch should open, simulated event by event.
+- [Test lab](projects/test-lab/): a price calculator, its test suite, and a coverage tracer and mutation tester built from scratch.
+- [Library design](projects/library-design/): a lending system, with the design decisions written out.
+
+Four more have their own repositories:
 
 - [Capital budgeting](https://github.com/MOS92400/capital-budgeting): should a company invest? NPV, IRR, payback and a sensitivity check.
 - [Business database](https://github.com/MOS92400/business-database): a shop in SQL, with the constraints and the twelve queries an owner really runs.
