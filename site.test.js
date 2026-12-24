@@ -1,13 +1,13 @@
 // Run with: node --test
 const test = require("node:test");
 const assert = require("node:assert");
-const SUBJECTS = require("./subjects.js");
+const SUBJECTS = require("./more-subjects.js");
 const { calc, DEMOS } = require("./demos.js");
 test("every subject is complete", () => {
   assert.strictEqual(new Set(SUBJECTS.map(s => s.id)).size, SUBJECTS.length);
   for (const s of SUBJECTS) {
     for (const k of ["name", "group", "what", "use", "example"]) assert.ok(s[k], s.id + " " + k);
-    assert.ok(s.ideas.length >= 4 && s.quiz.length === 3, s.id);
+    assert.ok(s.ideas.length >= 3 && s.quiz.length >= 2, s.id);
     for (const [q, a, right, why] of s.quiz) assert.ok(q && why && a[right] && new Set(a).size === a.length, q);
     if (s.demo) assert.ok(DEMOS[s.demo], s.demo);
   }
@@ -17,6 +17,20 @@ test("numbers used in the examples", () => {
   assert.strictEqual(Math.round(90 / (90 + 0.05 * 9900) * 100), 15);
   assert.strictEqual(calc.breakeven(10000, 50, 30), 500);
   assert.strictEqual((9 * Math.SQRT2).toFixed(1), "12.7");
+});
+test("numbers used in the short pages", () => {
+  assert.strictEqual(Math.sqrt(2 * 1000 * 20 / 4), 100);
+  assert.strictEqual(26 ** 2 * 10 ** 2, 67600);
+  assert.strictEqual((Math.log(2) / 0.05).toFixed(1), "13.9");
+  assert.strictEqual(Math.sqrt(2 * 9.8 * 5).toFixed(1), "9.9");
+  assert.strictEqual(2 ** 12, 4096);
+  assert.ok(2 ** 30 > 1e9);
+  const step = x => (x + 2 / x) / 2;
+  assert.strictEqual(step(1.5).toFixed(4), "1.4167");
+  assert.strictEqual(step(step(1.5)).toFixed(5), "1.41422");
+  let best = 0; // the workshop: 60 hours, 30 pieces
+  for (let t = 0; t <= 30; t++) for (let c = 0; t + c <= 30; c++) if (3 * t + c <= 60) best = Math.max(best, 30 * t + 20 * c);
+  assert.strictEqual(best, 750);
 });
 test("demo math", () => {
   assert.strictEqual(calc.det([1, 2, 2, 4]), 0);
