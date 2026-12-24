@@ -70,3 +70,28 @@ test("every linked project points at a real subject", () => {
   // A project is code on GitHub, not a page on the site.
   assert.ok(!/\["Project: [^"]*", site \+/.test(page));
 });
+
+test("the built pages are up to date with the subjects", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const { page } = require("./build.js");
+  const dir = path.join(__dirname, "subject");
+  const files = fs.readdirSync(dir);
+  assert.strictEqual(files.length, SUBJECTS.length, "run node build.js");
+  for (const s of SUBJECTS) {
+    const file = path.join(dir, `${s.id}.html`);
+    assert.ok(fs.existsSync(file), `${s.id}.html is missing: run node build.js`);
+    assert.strictEqual(fs.readFileSync(file, "utf8"), page(s),
+      `${s.id}.html is out of date: run node build.js`);
+  }
+});
+
+test("every subject page can be found by a search engine", () => {
+  const fs = require("node:fs");
+  const sitemap = fs.readFileSync(__dirname + "/sitemap.xml", "utf8");
+  for (const s of SUBJECTS) assert.ok(sitemap.includes(`/subject/${s.id}.html`), s.id);
+  const list = fs.readFileSync(__dirname + "/subjects.html", "utf8");
+  for (const s of SUBJECTS) assert.ok(list.includes(`subject/${s.id}.html`), s.id);
+  const home = fs.readFileSync(__dirname + "/index.html", "utf8");
+  for (const tag of ['name="description"', 'rel="canonical"', 'og:title', 'ld+json'])
+    assert.ok(home.includes(tag), tag);
+});

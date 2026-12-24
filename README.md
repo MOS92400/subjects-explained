@@ -1,5 +1,8 @@
 # Subjects explained
 
+[![tests](https://github.com/MOS92400/subjects-explained/actions/workflows/tests.yml/badge.svg)](https://github.com/MOS92400/subjects-explained/actions/workflows/tests.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 What is linear algebra for? What do you learn in microbiology? This site answers in simple English, with one short page for each of 136 university subjects: the main ideas, an example, sometimes a small demo, and a quiz that corrects you as you answer.
 
 Read it: https://mos92400.github.io/subjects-explained/
@@ -54,4 +57,14 @@ A page is wrong, or your subject is missing? Read [CONTRIBUTING.md](CONTRIBUTING
 
 The text is in `subjects.js` and `more-subjects.js`. `node --test` (Node.js 20 or later) checks that every subject is complete and that the numbers in many of the examples are right.
 
-MIT license.
+## Keywords
+
+university subjects explained, what is this subject for, study guide in simple english,
+business studies, marketing, finance, accounting, logistics, supply chain, management,
+economics, programming, data structures, algorithms, databases, computer networks,
+machine learning, artificial intelligence, mathematics, statistics, physics, chemistry,
+biology, civil engineering, electrical engineering, free open educational resource
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mos92400.github.io/subjects-explained/sitemap.xml

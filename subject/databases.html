@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases, explained: what it is and what it is for</title>
+<meta name="description" content="A database stores information so that many people can find and change it safely. In a relational database, data sits in tables that are linked by keys. You ask questions in SQL. What it is for: Bank accounts, online shops, hospitals and university records all run on databases.">
+<meta name="keywords" content="databases, data, explained, what is it for, university subject, simple english, primary key, foreign key, join, normalization, transaction">
+<link rel="canonical" href="https://mos92400.github.io/subjects-explained/subject/databases.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Databases, explained">
+<meta property="og:description" content="A database stores information so that many people can find and change it safely. In a relational database, data sits in tables that are linked by keys. You ask questions in SQL. What it is for: Bank a">
+<meta property="og:url" content="https://mos92400.github.io/subjects-explained/subject/databases.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Databases, explained","description":"A database stores information so that many people can find and change it safely. In a relational database, data sits in tables that are linked by keys. You ask questions in SQL. What it is for: Bank accounts, online shops, hospitals and university records all run on databases.","inLanguage":"en","educationalLevel":"university","learningResourceType":"explanation","about":"Databases","teaches":["Primary key","Foreign key","Join","Normalization","Transaction"],"isPartOf":{"@type":"Collection","name":"Subjects explained","url":"https://mos92400.github.io/subjects-explained/"},"url":"https://mos92400.github.io/subjects-explained/subject/databases.html"}</script>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--ink:#211c33;--soft:#655e7c;--line:#dad4e8;--main:#5a37b8}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--card:#201b2e;--ink:#efecf8;--soft:#aea6c6;--line:#3c3552;--main:#b9a1ff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.8rem;line-height:1.2;margin:8px 0}h2{font-size:1.15rem;margin:24px 0 8px}
+a{color:var(--main)}.soft{color:var(--soft)}dt{font-weight:700}dd{margin:0 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html">All 136 subjects</a> &rsaquo; <a href="../index.html#technical">Code, science and engineering</a> &rsaquo; Data</p>
+<h1>Databases, explained</h1>
+<p>A database stores information so that many people can find and change it safely. In a relational database, data sits in tables that are linked by keys. You ask questions in SQL.</p>
+<h2>What it is for</h2>
+<p>Bank accounts, online shops, hospitals and university records all run on databases.</p>
+<h2>Main ideas</h2>
+<dl>
+<dt>Primary key</dt><dd>A column that identifies each row, such as a customer number.</dd>
+<dt>Foreign key</dt><dd>A column that points to a row in another table.</dd>
+<dt>Join</dt><dd>Putting back together rows from several tables that share a key.</dd>
+<dt>Normalization</dt><dd>Storing each fact once, so that it can't contradict itself.</dd>
+<dt>Transaction</dt><dd>A group of changes that all succeed or all fail.</dd>
+</dl>
+<h2>Example</h2>
+<p class="box">SELECT name, COUNT(*) FROM customers JOIN orders ON orders.customer_id = customers.id GROUP BY customers.id, name; gives the number of orders for each customer who has ordered at least once.</p>
+<h2>Test yourself</h2>
+<p class="soft">This page is the plain version. The <a href="../index.html#databases">interactive page</a> has the quiz, and some subjects have a small project you can run.</p>
+<p><a href="../index.html">Back to all subjects</a></p>
+</main>
+</body>
+</html>

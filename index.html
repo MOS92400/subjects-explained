@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subjects explained</title>
+<title>Subjects explained: 136 university subjects in simple English</title>
+<meta name="description" content="What is this subject, and what is it for? One short page for each of 136 university subjects, in simple English, with an example, a quiz and small projects you can run. Business, computing, data and AI, maths, engineering, biology and chemistry.">
+<meta name="keywords" content="university subjects explained, what is this subject for, study guide, simple english, marketing, finance, logistics, management, programming, data structures, machine learning, databases, networks, physics, chemistry, biology, engineering, free learning resource, open source">
+<meta name="author" content="MOS92400">
+<link rel="canonical" href="https://mos92400.github.io/subjects-explained/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subjects explained: 136 university subjects in simple English">
+<meta property="og:description" content="One short page for each subject: what it is, what it is for, an example, a quiz, and small projects you can run.">
+<meta property="og:url" content="https://mos92400.github.io/subjects-explained/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Subjects explained","url":"https://mos92400.github.io/subjects-explained/","description":"136 university subjects explained in simple English, with examples, quizzes and small projects.","inLanguage":"en","license":"https://opensource.org/licenses/MIT"}</script>
 <style>
 :root{--bg:#f7f5fb;--card:#fff;--ink:#211c33;--soft:#655e7c;--line:#dad4e8;--main:#5a37b8;--good:#1c6e42;--bad:#a92c2c}
 @media (prefers-color-scheme:dark){:root{--bg:#15121f;--card:#201b2e;--ink:#efecf8;--soft:#aea6c6;--line:#3c3552;--main:#b9a1ff;--good:#7fd6a4;--bad:#ff9c9c}}
@@ -29,6 +39,7 @@ svg{width:100%;max-width:420px;display:block;margin:10px auto}
 </head>
 <body>
 <main id="main" tabindex="-1"></main>
+<noscript><p style="max-width:760px;margin:24px auto;padding:0 16px">This page builds itself with JavaScript. <a href="subjects.html">The plain list of all 136 subjects is here</a>.</p></noscript>
 <script src="subjects.js?v=01e7adaa"></script>
 <script src="more-subjects.js?v=01e7adaa"></script>
 <script src="demos.js?v=01e7adaa"></script>
@@ -146,7 +157,8 @@ function home(only) {
   find.oninput = show; const tabs = el("nav", undefined, { className: "bar" });
   tabs.setAttribute("aria-label", "Areas");
   [["", "All"], ...AREAS.map(a => [a.id, a.name])].forEach(([id, name]) => { const a = el("a", name, { href: "#" + id, className: "tab" }); if (id === (only || "")) a.setAttribute("aria-current", "page"); tabs.append(a); });
-  const labs = el("p"); labs.append(el("a", "Labs: small projects you can try", { href: "tools/labs/index.html" }));
+  const labs = el("p"); labs.append(el("a", "Labs: small projects you can try", { href: "tools/labs/index.html" }),
+    el("span", " · "), el("a", "Plain list of every subject", { href: "subjects.html" }));
   main.append(tabs, labs, find, out); show();
 }
 function page(s) {
