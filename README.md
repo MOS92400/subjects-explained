@@ -22,8 +22,9 @@ The math is in `tools/labs/logic.js` and `logic2.js`, with tests. The models are
 
 ## Bigger projects
 
-Fourteen full projects, each with its own tests. Six live in the [projects](projects/) folder:
+Fifteen full projects, each with its own tests. Seven live in the [projects](projects/) folder:
 
+- [Drug screen](projects/drug-screen/): reads molecules from SMILES text and runs the filters a medicinal chemist runs.
 - [Reliable link](projects/reliable-link/): a file sent over a line that loses and damages packets.
 - [Index engine](projects/index-engine/): a B-tree index and a query planner that knows when to ignore it.
 - [Rasterizer](projects/rasterizer/): a 3D renderer written from nothing, down to writing the PNG by hand.

@@ -1,10 +1,11 @@
 # Projects
 
-Six full projects, each the kind of work a course asks for at the end of a term. Each one
+Seven full projects, each the kind of work a course asks for at the end of a term. Each one
 runs on its own with nothing but Python, and each has its own tests.
 
 | Folder | Subject | What it does |
 | --- | --- | --- |
+| [drug-screen](drug-screen/) | Medicinal chemistry | Reads a molecule from its SMILES text and runs the filters a chemist runs: mass, logP, Lipinski, ligand efficiency. |
 | [reliable-link](reliable-link/) | Computer networks | A file sent over a line that loses and damages packets: checksums, stop and wait, and a sliding window. |
 | [index-engine](index-engine/) | Databases | A B-tree index and a planner that decides when using it would be slower than reading everything. |
 | [rasterizer](rasterizer/) | Computer graphics | A 3D renderer: matrices, projection, back-face culling, a depth buffer, shading, and a PNG written by hand. |
