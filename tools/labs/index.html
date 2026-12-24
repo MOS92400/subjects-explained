@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labs</title>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--ink:#211c33;--soft:#655e7c;--line:#dad4e8;--main:#5a37b8;--two:#b4530a}
+@media (prefers-color-scheme:dark){:root{--bg:#15121f;--card:#201b2e;--ink:#efecf8;--soft:#aea6c6;--line:#3c3552;--main:#b9a1ff;--two:#ffb072}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:800px;margin:auto;padding:24px 16px 60px;outline:0}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}h2{font-size:1.25rem;margin:26px 0 8px}h3{font-size:1rem;margin:14px 0 4px}
+a{color:var(--main)}.soft{color:var(--soft)}
+section{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px;margin-top:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.list a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;text-decoration:none}
+.list b,.list span{display:block}.list span{color:var(--soft);font-size:.92rem}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end}
+.f .long{grid-column:1/-1}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px;min-height:44px;width:100%}
+textarea{min-height:110px;font-family:ui-monospace,monospace}button{width:auto;cursor:pointer}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.big{font-size:1.3rem;font-weight:700;margin:0;overflow-wrap:anywhere}.bad{color:var(--two);font-weight:600}
+p{overflow-wrap:anywhere}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px;border-bottom:1px solid var(--line)}
+svg{width:100%;display:block;margin-top:8px}svg text{fill:var(--ink);font-size:17px}
+</style>
+</head>
+<body>
+<main id="main" tabindex="-1"></main>
+<script src="logic.js?v=2cad1fc7"></script>
+<script src="labs.js?v=2cad1fc7"></script>
+<script>
+"use strict";
+const main = document.getElementById("main"), NS = "http://www.w3.org/2000/svg";
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), text === undefined ? props : { textContent: text, ...props });
+const draw = (w, h, label) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.setAttribute("role", "img"); s.setAttribute("aria-label", label); s.add = (tag, at, text) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (text !== undefined) n.textContent = text; s.append(n); }; return s; };
+const color = ["var(--main)", "var(--two)"];
+function bars(c) {
+  const s = draw(600, 52, c.title), end = c.bars[c.bars.length - 1].to, names = [...new Set(c.bars.map(b => b.name))];
+  c.bars.forEach(b => { const x = b.from / end * 600, w = (b.to - b.from) / end * 600; s.add("rect", { x, y: 2, width: Math.max(1, w - 1.5), height: 26, rx: 3, fill: "var(--main)", "fill-opacity": 0.25 + 0.6 * names.indexOf(b.name) / names.length }); if (w > 14) s.add("text", { x: x + w / 2, y: 20, "text-anchor": "middle" }, b.name); });
+  s.add("text", { x: 0, y: 47 }, "0"); s.add("text", { x: 600, y: 47, "text-anchor": "end" }, num(end)); return s;
+}
+function curves(list) {
+  const all = list.flatMap(l => l[1]), s = draw(600, 250, list.map(l => l[0]).join(" and ")), mx = Math.max(...all.map(p => p[0])), hi = Math.max(...all.map(p => p[1])), lo = Math.min(0, ...all.map(p => p[1])), X = x => 44 + x / mx * 545, Y = y => 12 + (hi - y) / (hi - lo || 1) * 200;
+  [hi, (hi + lo) / 2, lo].forEach(v => { s.add("line", { x1: 44, x2: 589, y1: Y(v), y2: Y(v), stroke: "var(--line)" }); s.add("text", { x: 38, y: Y(v) + 4, "text-anchor": "end" }, num(v, hi - lo < 20 ? 1 : 0)); });
+  list.forEach(([name, pts], i) => { s.add("polyline", { points: pts.map(p => X(p[0]) + "," + Y(p[1])).join(" "), fill: "none", stroke: color[i], "stroke-width": 2.5 }); s.add("text", { x: 50 + i * 130, y: 243, style: `fill:${color[i]};font-weight:700` }, name); });
+  s.add("text", { x: 589, y: 243, "text-anchor": "end" }, num(mx)); return s;
+}
+function map([title, order, cities]) {
+  const s = draw(110, 70, title), p = i => [cities[i][0] + 5, cities[i][1] + 5];
+  s.add("polygon", { points: order.map(i => p(i).join(",")).join(" "), fill: "none", stroke: "var(--main)", "stroke-width": 0.7 }); order.forEach(i => s.add("circle", { cx: p(i)[0], cy: p(i)[1], r: 1.4, fill: "var(--two)" })); return s;
+}
+let audio;
+function play(hz) { audio = audio || new AudioContext(); audio.resume(); const now = audio.currentTime + 0.05; hz.concat([hz]).forEach((h, i) => [].concat(h).forEach(f => { const o = audio.createOscillator(), g = audio.createGain(), t = now + i * 0.5, len = i === 3 ? 1.4 : 0.45; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.02); g.gain.linearRampToValueAtTime(0, t + len); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len); })); }
+function lab(l) {
+  document.title = l.name; const form = el("section", undefined, { className: "f" }), out = el("section"), get = {};
+  l.inputs.forEach(([key, label, first, kind]) => {
+    const wrap = el("label", label), list = Array.isArray(kind), n = el(list ? "select" : kind === "lines" ? "textarea" : "input");
+    if (list) n.append(...kind.map(k => new Option(k, k))); if (typeof first === "number") { n.type = "number"; n.step = "any"; } if (kind === "lines") { wrap.className = "long"; n.spellcheck = false; n.maxLength = 5000; }
+    n.value = first; get[key] = () => typeof first === "number" ? (n.value === "" ? NaN : Number(n.value)) : n.value; n.oninput = show; wrap.append(n); form.append(wrap);
+  });
+  function show() {
+    out.replaceChildren();
+    try {
+      const v = Object.fromEntries(Object.entries(get).map(([k, f]) => [k, f()])); if (Object.values(v).some(x => typeof x === "number" && !Number.isFinite(x))) throw new Error("Fill in every number.");
+      const r = l.run(v), big = el("p", r.big, { className: "big" }); big.setAttribute("aria-live", "polite"); out.append(big, ...(r.notes || []).map(t => el("p", t)));
+      (r.charts || []).forEach(c => out.append(el("h3", c.title), bars(c))); if (r.lines) out.append(curves(r.lines)); (r.maps || []).forEach(m => out.append(el("h3", m[0]), map(m)));
+      if (r.table) { const t = el("table"), w = el("div", undefined, { className: "wide" }); r.table.forEach((row, i) => { const tr = el("tr"); tr.append(...row.map(c => el(i ? "td" : "th", String(c)))); t.append(tr); }); w.append(t); out.append(w); }
+      if (r.sound) { const b = el("button", "Play the chord", { type: "button", onclick: () => play(r.sound) }); b.style.marginTop = "12px"; out.append(b); }
+    } catch (e) { out.append(el("p", e.message, { className: "bad" })); }
+  }
+  const next = el("section"); next.append(el("h3", "Try this"), el("p", l.next));
+  main.append(el("a", "All labs", { href: "#" }), el("h1", l.name), el("p", l.asks, { className: "soft" }), form, out, next); show();
+}
+function home() {
+  document.title = "Labs"; main.append(el("a", "All subjects", { href: "../../index.html" }), el("h1", "Labs"), el("p", "Small projects you can play with. Change a number and see what happens.", { className: "soft" }));
+  [["business", "Business and human sciences"], ["technical", "Code, science and engineering"]].forEach(([id, name]) => { const g = el("div", undefined, { className: "list" }); LABS.filter(l => l.part === id).forEach(l => { const a = el("a", undefined, { href: "#" + l.id }); a.append(el("b", l.name), el("span", l.asks)); g.append(a); }); main.append(el("h2", name), g); });
+}
+function route(e) { const l = LABS.find(x => "#" + x.id === location.hash); main.replaceChildren(); l ? lab(l) : home(); if (e) { scrollTo(0, 0); main.focus({ preventScroll: true }); } }
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>

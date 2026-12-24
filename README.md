@@ -11,6 +11,10 @@ The site has two parts:
 
 These pages are an introduction. They don't replace a course or a textbook.
 
+## Labs
+
+Sixteen small projects you can play with: processor scheduling, text compression, a route found by evolution, heat through a wall, oxygen in a river, DNA to protein, the value of a project, when to order stock, and more. [Open the labs](https://mos92400.github.io/subjects-explained/tools/labs/). The math is in `tools/labs/logic.js`, with tests.
+
 ## Tools
 
 Some subjects have a small tool in the `tools` folder: a cash plan for a startup, a comparison of two countries on the Sustainable Development Goals, a contract checker for law exercises, and questions to find new ideas.

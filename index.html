@@ -38,6 +38,22 @@ const main = document.getElementById("main");
 const el = (tag, txt, props = {}) => Object.assign(document.createElement(tag), txt === undefined ? props : { textContent: txt, ...props });
 const site = "https://mos92400.github.io/";
 const TOOLS = {
+  "operating-systems": ["Lab: Processor scheduling", "tools/labs/index.html#schedule"],
+  "information-theory": ["Lab: Text compression", "tools/labs/index.html#huffman"],
+  "iot": ["Lab: Battery life of a sensor", "tools/labs/index.html#battery"],
+  "nature-computing": ["Lab: Finding a route with evolution", "tools/labs/index.html#evolution"],
+  "optimization": ["Lab: Best plan with limits", "tools/labs/index.html#linear"],
+  "differential-equations": ["Lab: Cooling coffee", "tools/labs/index.html#cooling"],
+  "statistical-inference": ["Lab: How many people to ask?", "tools/labs/index.html#sample"],
+  "heat-transfer": ["Lab: Heat through a wall", "tools/labs/index.html#wall"],
+  "water-treatment": ["Lab: Oxygen in a river", "tools/labs/index.html#river"],
+  "molecular-biology": ["Lab: From DNA to protein", "tools/labs/index.html#dna"],
+  "genetics-disease": ["Lab: Two parents, one gene", "tools/labs/index.html#cross"],
+  "neurobiology": ["Lab: A simple neuron", "tools/labs/index.html#neuron"],
+  "corporate-finance": ["Lab: Is this project worth it?", "tools/labs/index.html#project"],
+  "supply-chain": ["Lab: When to order, and how much", "tools/labs/index.html#stock"],
+  "visual-arts": ["Lab: Same light, another photo", "tools/labs/index.html#photo"],
+  "music": ["Lab: Notes and chords", "tools/labs/index.html#notes"],
   startup: ["Startup numbers: will the cash last until you make a profit?", "tools/startup-numbers/index.html"],
   sdg: ["Compare two countries on ten goals", "tools/sdg-compare/index.html"],
   contracts: ["Is it a contract? Nine questions about a case", "tools/contract-check/index.html"],
@@ -74,7 +90,8 @@ function home(only) {
   find.oninput = show; const tabs = el("nav", undefined, { className: "bar" });
   tabs.setAttribute("aria-label", "Areas");
   [["", "All"], ...AREAS.map(a => [a.id, a.name])].forEach(([id, name]) => { const a = el("a", name, { href: "#" + id, className: "tab" }); if (id === (only || "")) a.setAttribute("aria-current", "page"); tabs.append(a); });
-  main.append(tabs, find, out); show();
+  const labs = el("p"); labs.append(el("a", "Labs: small projects you can try", { href: "tools/labs/index.html" }));
+  main.append(tabs, labs, find, out); show();
 }
 function page(s) {
   document.title = s.name + ", explained";
