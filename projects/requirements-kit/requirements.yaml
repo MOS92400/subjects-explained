@@ -1,0 +1,168 @@
+# The requirements for a small parcel tracking system, written as data so a
+# machine can check them. Hand-written documents drift; this one is tested.
+
+project: Parcel tracking for a small courier
+
+actors:
+  - id: sender
+    name: Sender
+    goal: Knows where the parcel is and when it will arrive
+  - id: courier
+    name: Courier
+    goal: Sees the day's deliveries and records what happened to each
+  - id: office
+    name: Office staff
+    goal: Answers customer calls and fixes wrong addresses
+
+use_cases:
+  - id: UC1
+    name: Send a parcel
+    actor: sender
+    trigger: The sender hands a parcel over at the counter
+    steps:
+      - The sender gives the address and the weight
+      - The system weighs the parcel and prices it
+      - The sender pays
+      - The system prints a label with a tracking number
+    result: The parcel has a tracking number and is waiting for collection
+    when_it_goes_wrong:
+      - The address is incomplete, so the system asks for the missing part
+      - The parcel is over 30 kg, so the system refuses it and says why
+
+  - id: UC2
+    name: Follow a parcel
+    actor: sender
+    trigger: The sender opens the tracking page
+    steps:
+      - The sender types the tracking number
+      - The system shows every scan, newest first
+      - The system shows the expected delivery day
+    result: The sender knows where the parcel is
+    when_it_goes_wrong:
+      - The number does not exist, so the system says so without guessing
+
+  - id: UC3
+    name: Deliver a round
+    actor: courier
+    trigger: The courier starts the day
+    steps:
+      - The system lists the day's parcels in road order
+      - The courier marks each as delivered, refused or nobody home
+      - The system records the time and the place of each mark
+    result: Every parcel of the round has an outcome
+    when_it_goes_wrong:
+      - There is no signal, so the marks are kept and sent when it returns
+
+  - id: UC4
+    name: Correct an address
+    actor: office
+    trigger: A customer calls about a wrong address
+    steps:
+      - The staff member finds the parcel by tracking number
+      - The staff member changes the address
+      - The system records who changed it and when
+    result: The parcel goes to the right place
+    when_it_goes_wrong:
+      - The parcel is already out for delivery, so the change is refused
+
+requirements:
+  - id: FR1
+    kind: functional
+    text: The system shall give every parcel a tracking number that is never reused.
+    use_cases: [UC1]
+    priority: must
+
+  - id: FR2
+    kind: functional
+    text: The system shall refuse a parcel over 30 kg and show the reason.
+    use_cases: [UC1]
+    priority: must
+
+  - id: FR3
+    kind: functional
+    text: The system shall show every scan of a parcel, newest first.
+    use_cases: [UC2]
+    priority: must
+
+  - id: FR4
+    kind: functional
+    text: The system shall show an expected delivery day for a parcel in transit.
+    use_cases: [UC2]
+    priority: should
+
+  - id: FR5
+    kind: functional
+    text: The system shall let a courier record delivered, refused or nobody home.
+    use_cases: [UC3]
+    priority: must
+
+  - id: FR6
+    kind: functional
+    text: The system shall keep a courier's marks while offline and send them on reconnection.
+    use_cases: [UC3]
+    priority: must
+
+  - id: FR7
+    kind: functional
+    text: The system shall record who changed an address and at what time.
+    use_cases: [UC4]
+    priority: must
+
+  - id: FR8
+    kind: functional
+    text: The system shall refuse an address change once the parcel is out for delivery.
+    use_cases: [UC4]
+    priority: must
+
+  - id: NFR1
+    kind: performance
+    text: The tracking page shall answer in under 2 seconds for 95 of 100 requests.
+    use_cases: [UC2]
+    priority: should
+
+  - id: NFR2
+    kind: security
+    text: The system shall show a parcel's address only to the sender and to staff who are signed in.
+    use_cases: [UC2, UC4]
+    priority: must
+
+  - id: NFR3
+    kind: usability
+    text: A courier shall be able to mark a parcel in 3 taps or fewer.
+    use_cases: [UC3]
+    priority: should
+
+  - id: NFR4
+    kind: reliability
+    text: The system shall lose no courier mark when the connection drops mid-send.
+    use_cases: [UC3]
+    priority: must
+
+tests:
+  - id: T1
+    covers: [FR1]
+    text: Send 1000 parcels and check every tracking number is different.
+  - id: T2
+    covers: [FR2]
+    text: Offer a 30.1 kg parcel and check it is refused with the weight in the message.
+  - id: T3
+    covers: [FR3, FR4]
+    text: Track a parcel with three scans and check the order and the expected day.
+  - id: T4
+    covers: [FR5]
+    text: Mark one parcel each way and check the three outcomes are stored.
+  - id: T5
+    covers: [FR6, NFR4]
+    text: Turn the network off, mark five parcels, turn it on, check all five arrive.
+  - id: T6
+    covers: [FR7, FR8]
+    text: Change an address, check the record, then try again after dispatch and check it is refused.
+  - id: T7
+    covers: [NFR1]
+    text: Send 100 tracking requests and check the 95th slowest is under 2 seconds.
+  - id: T8
+    covers: [NFR2]
+    text: Ask for a parcel while signed out and check the address is not shown.
+  - id: T9
+    covers: [NFR3]
+    text: Count the taps to mark a parcel delivered on the smallest supported screen.

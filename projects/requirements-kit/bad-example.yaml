@@ -1,0 +1,50 @@
+# A document written the way they usually arrive. The checker finds eight problems.
+project: Something for the warehouse
+
+actors:
+  - id: worker
+    name: Warehouse worker
+    goal: Does the job faster
+
+use_cases:
+  - id: UC1
+    name: Scan an item
+    actor: manager
+    trigger: An item arrives
+    steps:
+      - The worker scans it
+    result: The item is in the system
+
+  - id: UC2
+    name: Print a report
+    actor: worker
+    trigger: End of the day
+    steps:
+      - The worker asks for the report
+    result: A report is printed
+    when_it_goes_wrong:
+      - The printer is out of paper
+
+requirements:
+  - id: FR1
+    kind: functional
+    text: The system shall be user-friendly and fast.
+    use_cases: [UC1]
+    priority: must
+
+  - id: FR2
+    kind: functional
+    text: The system should handle items and also print labels and send emails.
+    use_cases: [UC9]
+    priority: must
+
+  - id: FR3
+    kind: functional
+    text: The system shall store the scan time.
+    use_cases: []
+    priority: critical
+
+tests:
+  - id: T1
+    covers: [FR1, FR7]
+    text: Ask three workers whether they liked it.
