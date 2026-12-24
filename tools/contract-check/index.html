@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it a contract?</title>
+<style>
+:root{--bg:#f5f2f4;--card:#fff;--ink:#251d23;--soft:#685c65;--line:#dbd2d8;--main:#7d2350}
+@media (prefers-color-scheme:dark){:root{--bg:#171216;--card:#231c21;--ink:#f0eff2;--soft:#b2b0ba;--line:#43414b;--main:#f59ac6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px;margin-top:16px}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px;min-height:44px;width:100%}
+button{width:auto;cursor:pointer;padding:9px 16px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.soft{color:var(--soft)}.big{font-size:1.35rem;font-weight:700}.warn{color:var(--main);font-weight:600}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html" style="color:var(--main)">All subjects</a></p>
+<h1>Is it a contract?</h1>
+<p class="soft">Nine questions a law student asks about an agreement. Take a real case or an exercise and answer one by one.</p>
+<section id="box" tabindex="-1"></section>
+<section><h2>Three cases to try</h2>
+<p><b>The bike.</b> Sara offers her bike for 3,000. Omar says "2,500". Sara says no. Omar says "fine, 3,000", and Sara has changed her mind.</p>
+<p><b>The gift.</b> An uncle promises his nephew a laptop if he likes the idea. The nephew says yes. The uncle forgets.</p>
+<p><b>The car.</b> A seller says the car never had an accident. The buyer signs, then finds out it was badly damaged.</p></section>
+<p class="soft">This page is for learning. It describes the general common law approach. The rules are different in other countries, including Egypt and France, and it is not legal advice.</p>
+</main>
+<script src="questions.js"></script>
+<script>
+"use strict";
+const box = document.getElementById("box"), answers = [];
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
+const btn = (text, f) => { const b = el("button", text, { type: "button" }); b.style.margin = "0 8px 8px 0"; b.onclick = () => { f(); draw(); box.focus(); }; return b; };
+function draw() {
+  const r = check(answers); box.replaceChildren();
+  if (!r.done) {
+    const q = QUESTIONS[answers.length];
+    box.append(el("p", `Question ${answers.length + 1} of ${QUESTIONS.length}: ${q.part}`, { className: "soft" }), el("p", q.q, { className: "big" }), el("p", q.why), btn("Yes", () => answers.push("yes")), btn("No", () => answers.push("no")), btn("Not sure", () => answers.push("unsure")));
+    if (answers.length) box.append(btn("Go back", () => answers.pop()));
+    return;
+  }
+  box.append(el("p", r.problems.length ? "There is a problem with this agreement." : r.open.length ? "No clear problem, but some points are still open." : "It looks like a contract.", { className: "big" }));
+  r.problems.forEach(p => box.append(el("p", `${p.part}. ${p.why}`)));
+  r.open.forEach(p => box.append(el("p", `Still open, ${p.part.toLowerCase()}: ${p.q}`, { className: "soft" })));
+  box.append(btn("Change the last answer", () => answers.pop()), btn("Start again", () => { answers.length = 0; }));
+}
+draw();
+</script>
+</body>
+</html>

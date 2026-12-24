@@ -34,6 +34,18 @@ svg{width:100%;max-width:420px;display:block;margin:10px auto}
 "use strict";
 const main = document.getElementById("main");
 const el = (tag, txt, props = {}) => Object.assign(document.createElement(tag), txt === undefined ? props : { textContent: txt, ...props });
+const site = "https://mos92400.github.io/";
+const TOOLS = {
+  startup: ["Startup numbers: will the cash last until you make a profit?", "tools/startup-numbers/index.html"],
+  sdg: ["Compare two countries on ten goals", "tools/sdg-compare/index.html"],
+  contracts: ["Is it a contract? Nine questions about a case", "tools/contract-check/index.html"],
+  creativity: ["Idea prompts: seven odd questions about anything", "tools/idea-prompts/index.html"],
+  "power-supply": ["Design a small power supply", site + "power-supply-designer/"],
+  "project-management": ["Critical path calculator", site + "critical-path/"],
+  accounting: ["Financial ratios from two years of statements", site + "financial-ratios/"],
+  "production-planning": ["Compare five forecasting methods", site + "forecast-lab/"],
+  "digital-logic": ["Seven-segment lab", site + "seven-segment-lab/"]
+};
 function home() {
   document.title = "Subjects explained";
   main.append(el("h1", "Subjects explained"), el("p", "What is this subject, and what is it for? One short page for each, with an example and a quiz.", { className: "soft" }));
@@ -55,6 +67,7 @@ function page(s) {
   document.title = s.name + ", explained";
   const ideas = el("dl"); s.ideas.forEach(([t, d]) => ideas.append(el("dt", t), el("dd", d)));
   main.append(el("a", "All subjects", { href: "#" }), el("h1", s.name), el("p", s.what), el("h2", "What it is for"), el("p", s.use), el("h2", "Main ideas"), ideas, el("h2", "Example"), el("p", s.example, { className: "box" }));
+  if (TOOLS[s.id]) { const p = el("p"); p.append(el("a", TOOLS[s.id][0], { href: TOOLS[s.id][1] })); main.append(el("h2", "Go further"), p); }
   if (s.demo) { const b = el("div", undefined, { className: "box" }); main.append(el("h2", "Try it"), b); DEMOS[s.demo](b); }
   const score = el("p", "", { className: "soft" }); score.setAttribute("aria-live", "polite"); let done = 0, good = 0;
   main.append(el("h2", "Quiz"));

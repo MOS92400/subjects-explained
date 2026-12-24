@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea prompts</title>
+<style>
+:root{--bg:#fff5dc;--card:#fffdf6;--ink:#2b2410;--soft:#6e6340;--line:#ead9a4;--main:#b3324a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b170b;--card:#272112;--ink:#f0eff2;--soft:#b2b0ba;--line:#43414b;--main:#ff97a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px;margin-top:16px}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px;min-height:44px;width:100%}
+button{width:auto;cursor:pointer;padding:9px 16px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.soft{color:var(--soft)}.big{font-size:1.35rem;font-weight:700}.warn{color:var(--main);font-weight:600}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html" style="color:var(--main)">All subjects</a></p>
+<h1>Idea prompts</h1>
+<p class="soft">Stuck? Name a thing, a service or a problem. You get seven odd questions about it. Write the first idea that comes, even a bad one.</p>
+<section><label>What do you want to change?<input id="x" value="a school bag" maxlength="80"></label><p><button id="go" type="button">New questions</button></p></section>
+<section id="list"></section>
+<section><h2>Now choose</h2><p id="count" aria-live="polite"></p>
+<p>First collect, then judge. When you have ten ideas or more, ask three things about each: is it new, is it useful, can I try it this week? Keep the two best and mix them.</p>
+<p><button id="copy" type="button">Copy my ideas</button> <span id="ok" aria-live="polite"></span></p></section>
+</main>
+<script src="prompts.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), kept = [];
+const mine = () => kept.concat([...document.querySelectorAll("#list input")].map(i => i.value.trim()).filter(Boolean));
+const count = () => { const n = mine().length; $("count").textContent = n === 1 ? "You have 1 idea." : `You have ${n} ideas.`; };
+function draw() {
+  $("list").replaceChildren(...round($("x").value).map(p => {
+    const label = document.createElement("label"), b = document.createElement("b"), i = document.createElement("input");
+    b.textContent = p.name + ". "; i.placeholder = "Your idea"; i.oninput = count; i.style.marginBottom = "16px"; label.append(b, p.text, i); return label;
+  })); count();
+}
+$("go").onclick = () => { kept.splice(0, kept.length, ...mine()); draw(); };
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(mine().join("\n")); $("ok").textContent = "Copied."; } catch (e) { $("ok").textContent = mine().join(" / "); } };
+draw();
+</script>
+</body>
+</html>

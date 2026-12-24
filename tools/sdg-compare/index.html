@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two countries on the SDGs</title>
+<style>
+:root{--bg:#eef4f8;--card:#fff;--ink:#16222b;--soft:#52636f;--line:#cbd9e2;--main:#0b6a94}
+@media (prefers-color-scheme:dark){:root{--bg:#0f171d;--card:#18232b;--ink:#f0eff2;--soft:#b2b0ba;--line:#43414b;--main:#7fcbf0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px;margin-top:16px}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px;min-height:44px;width:100%}
+button{width:auto;cursor:pointer;padding:9px 16px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.soft{color:var(--soft)}.big{font-size:1.35rem;font-weight:700}.warn{color:var(--main);font-weight:600}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html" style="color:var(--main)">All subjects</a></p>
+<h1>Compare two countries on the SDGs</h1>
+<p class="soft">The Sustainable Development Goals are 17 goals for 2030. This page takes one indicator for ten of them and gets the latest numbers from the World Bank.</p>
+<section class="f"><label>First country<select id="a"></select></label><label>Second country<select id="b"></select></label></section>
+<section><p id="msg" aria-live="polite">Loading the list of countries...</p><div class="wide"><table id="t"></table></div></section>
+<section><h2>How to read this</h2>
+<p>One indicator never tells the whole story of a goal. A country can have electricity in every village and power cuts every day.</p>
+<p>Look at the years. Some numbers are recent and others are several years old, so two countries may not be measured at the same time.</p>
+<p>Then ask why. Income, population, geography, history and policy all play a part. Forest is shown without a winner, because a desert country can't be compared with a rainy one.</p></section>
+</main>
+<script src="compare.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), API = "https://api.worldbank.org/v2/";
+const get = async u => { const r = await fetch(API + u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
+const cell = (tag, text, strong) => { const c = document.createElement(tag); c.textContent = text; if (strong) c.className = "warn"; return c; };
+const show = (x, i) => x ? `${x.value.toLocaleString("en", { maximumFractionDigits: 1 })}${i.unit} (${x.year})` : "no data";
+let turn = 0;
+async function draw() {
+  const me = ++turn, a = $("a").value, b = $("b").value, names = ["a", "b"].map(k => $(k).selectedOptions[0].textContent);
+  $("t").replaceChildren();
+  if (a === b) { $("msg").textContent = "Choose two different countries."; return; }
+  $("msg").textContent = "Loading the numbers...";
+  const all = await Promise.all(SDG.INDICATORS.map(i => get(`country/${a};${b}/indicator/${i.code}?format=json&mrnev=1&per_page=50`).then(r => [SDG.latest(r, a), SDG.latest(r, b)], () => null)));
+  if (me !== turn) return;
+  const head = document.createElement("tr"); head.append(cell("th", "Goal"), ...names.map(n => cell("th", n))); $("t").append(head);
+  const wins = [0, 0];
+  SDG.INDICATORS.forEach((i, k) => {
+    const tr = document.createElement("tr"), first = cell("td", i.goal), small = document.createElement("div"); small.className = "soft"; small.textContent = i.name; first.append(small); tr.append(first);
+    if (!all[k]) tr.append(cell("td", "not loaded"), cell("td", "not loaded"));
+    else { const w = SDG.better(i, ...all[k]); if (w !== null) wins[w]++; tr.append(...all[k].map((x, j) => cell("td", show(x, i), w === j))); }
+    $("t").append(tr);
+  });
+  $("msg").textContent = all.every(x => !x) ? "The World Bank site doesn't answer. Try again in a few minutes." : `${names[0]} does better on ${wins[0]} indicators and ${names[1]} on ${wins[1]}. The better value is in color.`;
+}
+(async () => {
+  try {
+    const list = (await get("country?format=json&per_page=400"))[1].filter(c => c.region.id !== "NA").sort((x, y) => x.name.localeCompare(y.name));
+    for (const [k, start] of [["a", "EGY"], ["b", "DEU"]]) { $(k).append(...list.map(c => new Option(c.name, c.id))); $(k).value = start; $(k).onchange = draw; }
+    draw();
+  } catch (e) { $("msg").textContent = "The World Bank site doesn't answer. Try again in a few minutes."; }
+})();
+</script>
+</body>
+</html>

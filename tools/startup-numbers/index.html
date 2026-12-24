@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup numbers</title>
+<style>
+:root{--bg:#fbf4ea;--card:#fffdf9;--ink:#2a2118;--soft:#6f6252;--line:#e3d6c2;--main:#a03a16}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1510;--card:#251e17;--ink:#f0eff2;--soft:#b2b0ba;--line:#43414b;--main:#ffa67d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px;margin-top:16px}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:9px;min-height:44px;width:100%}
+button{width:auto;cursor:pointer;padding:9px 16px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.soft{color:var(--soft)}.big{font-size:1.35rem;font-weight:700}.warn{color:var(--main);font-weight:600}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html" style="color:var(--main)">All subjects</a></p>
+<h1>Startup numbers</h1>
+<p class="soft">Does your idea make money, and can you survive until it does? Six numbers, 24 months.</p>
+<section class="f">
+<label>Price of one unit<input id="price" type="number" min="0" step="any" value="50"></label>
+<label>Cost of one unit<input id="cost" type="number" min="0" step="any" value="30"></label>
+<label>Fixed costs per month<input id="fixed" type="number" min="0" step="any" value="10000"></label>
+<label>Units sold in month 1<input id="sales" type="number" min="0" step="any" value="200"></label>
+<label>Growth per month (%)<input id="growth" type="number" step="any" value="10"></label>
+<label>Cash at the start<input id="cash" type="number" step="any" value="30000"></label>
+</section>
+<section aria-live="polite"><h2>Result</h2><div id="res"></div><div id="chart"></div></section>
+<section><h2>Before you pitch</h2>
+<p>1. What problem do you solve, and for whom? Name one real person who has it.</p>
+<p>2. What do these people do today? That is your real competitor.</p>
+<p>3. Who has paid, or promised to pay? A compliment is not a sale.</p>
+<p>4. What is the riskiest guess in the numbers above? Test this one first.</p>
+<p>5. How much money do you ask for, and what will be different when it is spent?</p></section>
+</main>
+<script src="plan.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), n = x => Math.round(x).toLocaleString("en");
+function draw() {
+  const p = Object.fromEntries(["price", "cost", "fixed", "sales", "growth", "cash"].map(k => [k, Number($(k).value) || 0])); p.growth /= 100;
+  const r = Plan.plan(p), lines = [
+    r.breakEvenUnits === null ? "The price must be higher than the cost of one unit. Growth would only make you lose money faster." : `You break even at ${n(r.breakEvenUnits)} units a month.`,
+    r.firstProfit ? `The first month with a profit is month ${r.firstProfit}.` : "There is no profit in the first 24 months.",
+    r.outOfCash ? `The cash runs out in month ${r.outOfCash}. You need at least ${n(r.extraCash)} more to get through these 24 months.` : "You don't run out of cash in these 24 months."];
+  $("res").replaceChildren(...lines.map((t, i) => { const e = document.createElement("p"); e.textContent = t; if (i === 2) e.className = r.outOfCash ? "warn" : "big"; return e; }));
+  const c = r.rows.map(x => x.cash), hi = Math.max(0, ...c), lo = Math.min(0, ...c), y = v => 10 + (hi - v) / (hi - lo || 1) * 150;
+  $("chart").innerHTML = `<svg viewBox="0 0 480 190" role="img" aria-label="Cash at the end of each month" style="width:100%"><line x1="0" x2="480" y1="${y(0)}" y2="${y(0)}" stroke="var(--soft)"/>${c.map((v, i) => `<rect x="${i * 20 + 3}" width="14" y="${Math.min(y(v), y(0))}" height="${Math.max(1, Math.abs(y(v) - y(0)))}" fill="var(--${v < 0 ? "main" : "soft"})"/>`).join("")}<text x="3" y="186" font-size="13" fill="var(--soft)">Month 1</text><text x="477" y="186" text-anchor="end" font-size="13" fill="var(--soft)">Month 24</text></svg><p class="soft">Cash at the end of each month. Month 24: ${n(c[23])}.</p>`;
+}
+document.querySelectorAll("input").forEach(i => i.oninput = draw); draw();
+</script>
+</body>
+</html>
